@@ -11,7 +11,7 @@ html, body {
   width: 100%;
   min-height: 100vh;
   background-color: #050505;
-  background-image: linear-gradient(rgba(5, 5, 5, 0.85), rgba(5, 5, 5, 0.85)), url('../hero image.png');
+  background-image: linear-gradient(rgba(5, 5, 5, 0.85), rgba(5, 5, 5, 0.85)), url('../hero%20image.png');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
