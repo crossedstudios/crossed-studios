@@ -47,17 +47,17 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (progressBar) progressBar.style.width = `${progress}%`;
-    if (loadCounter) loadCounter.textContent = `${progress}%`;
+    if (loadCounter) loadCounter.textContent = `${String(progress).padStart(2, "0")}%`;
   }, 80);
 
-  // Fallback so the preloader never stays stuck on slow loads
-  setTimeout(() => {
+  // Fallback so the preloader never gets stuck
+  const fallbackTimer = setTimeout(() => {
     progress = 100;
     clearInterval(loadingInterval);
     if (progressBar) progressBar.style.width = "100%";
     if (loadCounter) loadCounter.textContent = "100%";
     if (enterBtn) enterBtn.classList.add("show");
-  }, 4000);
+  }, 3500);
 
   let dotCount = 0;
   const dotsInterval = setInterval(() => {
@@ -70,13 +70,18 @@ document.addEventListener("DOMContentLoaded", () => {
       clearInterval(fontInterval);
       clearInterval(dotsInterval);
       clearInterval(loadingInterval);
-      if (preloader) preloader.classList.add("hide");
+      clearTimeout(fallbackTimer);
+
+      if (preloader) {
+        preloader.classList.add("hide");
+        setTimeout(() => {
+          preloader.style.display = "none";
+        }, 500);
+      }
+
       document.body.classList.remove("no-scroll");
 
-      // Initialize all scroll animations
       initAnimations();
-
-      // Trigger carousel playback
       updateCarousel();
     });
   }
@@ -367,7 +372,27 @@ document.addEventListener("DOMContentLoaded", () => {
   updateCarousel();
 
   // ==================================================
-  // 6. RATES CARD INTERACTIVITY (3D TILT & INQUIRE SCROLL)
+  // 6. SIDE NAV DOTS ACTIVE STATE ON SCROLL
+  // ==================================================
+  const navDots = document.querySelectorAll(".nav-dot");
+  const sections = document.querySelectorAll("main section[id]");
+
+  window.addEventListener("scroll", () => {
+    let currentSection = "hero";
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 250;
+      if (window.scrollY >= sectionTop) {
+        currentSection = section.getAttribute("id");
+      }
+    });
+
+    navDots.forEach(dot => {
+      dot.classList.toggle("active", dot.dataset.section === currentSection);
+    });
+  });
+
+  // ==================================================
+  // 7. RATES CARD INTERACTIVITY (3D TILT & INQUIRE SCROLL)
   // ==================================================
   document.querySelectorAll(".rate-card").forEach(card => {
     card.addEventListener("mousemove", (e) => {
@@ -394,7 +419,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ==================================================
-  // 7. EMAILJS CONTACT FORM SUBMISSION
+  // 8. EMAILJS CONTACT FORM SUBMISSION
   // ==================================================
   if (typeof emailjs !== "undefined") {
     emailjs.init("MVjgEmVeH-6giR60E");
@@ -432,7 +457,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ==================================================
-  // 8. GSAP SCROLL ANIMATIONS
+  // 9. GSAP SCROLL ANIMATIONS
   // ==================================================
   function initAnimations() {
     if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
