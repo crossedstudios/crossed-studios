@@ -8,7 +8,7 @@
   <!-- Favicon / Tab Logo -->
   <link rel="icon" type="image/png" href="crossedblack.png">
 
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
   
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -130,57 +130,57 @@
       </div>
     </section>
 
-   <!-- WORK SECTION -->
-   <section id="work" class="content-section">
-    <h2 class="section-title work-title">Selected Work</h2>
-    
-    <!-- Category Selection Tabs -->
-    <div class="filter-buttons">
-      <button class="filter-btn" data-category="events">EVENTS</button>
-      <button class="filter-btn active" data-category="food">FOOD</button>
-      <button class="filter-btn" data-category="techup">TECHUP</button>
-      <button class="filter-btn" data-category="personal">PERSONAL</button>
-      <button class="filter-btn" data-category="sumthindumplin">Sumthin Dumplin</button>
-      <button class="filter-btn" data-category="cssa">CSSA</button>
-    </div>
-
-    <!-- Main Interactive 3-Card Stage Carousel -->
-    <div class="carousel-container">
-      <button class="carousel-arrow prev-btn" aria-label="Previous">&#10094;</button>
+    <!-- WORK SECTION -->
+    <section id="work" class="content-section">
+      <h2 class="section-title work-title">Selected Work</h2>
       
-      <div class="carousel-stage" id="carousel-stage">
-        <div class="carousel-card prev-card" id="card-prev"></div>
-        <div class="carousel-card active-card" id="card-active"></div>
-        <div class="carousel-card next-card" id="card-next"></div>
+      <!-- Category Selection Tabs -->
+      <div class="filter-buttons">
+        <button class="filter-btn" data-category="events">EVENTS</button>
+        <button class="filter-btn active" data-category="food">FOOD</button>
+        <button class="filter-btn" data-category="techup">TECHUP</button>
+        <button class="filter-btn" data-category="personal">PERSONAL</button>
+        <button class="filter-btn" data-category="sumthindumplin">SUMTHIN DUMPLIN</button>
+        <button class="filter-btn" data-category="cssa">CSSA</button>
+      </div>
+
+      <!-- Main Interactive 3-Card Stage Carousel -->
+      <div class="carousel-container">
+        <button class="carousel-arrow prev-btn" aria-label="Previous">&#10094;</button>
+        
+        <div class="carousel-stage" id="carousel-stage">
+          <div class="carousel-card prev-card" id="card-prev"></div>
+          <div class="carousel-card active-card" id="card-active"></div>
+          <div class="carousel-card next-card" id="card-next"></div>
+        </div>
+        
+        <button class="carousel-arrow next-btn" aria-label="Next">&#10095;</button>
+      </div>
+
+      <!-- Carousel Progress & Full Gallery CTA -->
+      <div class="carousel-footer">
+        <span class="carousel-counter" id="carousel-counter">01 / 10</span>
+        <button id="view-all-btn" class="view-all-btn">VIEW FULL GALLERY &rarr;</button>
+      </div>
+    </section>
+
+    <!-- FULL CATEGORY & MASONRY GALLERY MODAL OVERLAY -->
+    <div id="gallery-modal" class="gallery-modal">
+      <div class="modal-header">
+        <h3 id="modal-title">ALL WORK</h3>
+        <div class="modal-type-filters">
+          <button class="modal-type-btn active" data-type="all">ALL</button>
+          <button class="modal-type-btn" data-type="video">VIDEOS</button>
+          <button class="modal-type-btn" data-type="photo">PHOTOS</button>
+        </div>
+        <button id="close-modal-btn" class="close-modal-btn">&larr; BACK TO MAIN</button>
       </div>
       
-      <button class="carousel-arrow next-btn" aria-label="Next">&#10095;</button>
-    </div>
-
-    <!-- Carousel Progress & Full Gallery CTA -->
-    <div class="carousel-footer">
-      <span class="carousel-counter" id="carousel-counter">01 / 04</span>
-      <button id="view-all-btn" class="view-all-btn">VIEW FULL GALLERY &rarr;</button>
-    </div>
-  </section>
-
-  <!-- FULL CATEGORY & MASONRY GALLERY MODAL OVERLAY -->
-  <div id="gallery-modal" class="gallery-modal">
-    <div class="modal-header">
-      <h3 id="modal-title">ALL WORK</h3>
-      <div class="modal-type-filters">
-        <button class="modal-type-btn active" data-type="all">ALL</button>
-        <button class="modal-type-btn" data-type="video">VIDEOS</button>
-        <button class="modal-type-btn" data-type="photo">PHOTOS</button>
+      <!-- Pinterest / Masonry Board Layout -->
+      <div class="pinterest-grid" id="modal-grid">
+        <!-- Media Items populated via JS -->
       </div>
-      <button id="close-modal-btn" class="close-modal-btn">&larr; BACK TO MAIN</button>
     </div>
-    
-    <!-- Pinterest / Masonry Board Layout -->
-    <div class="pinterest-grid" id="modal-grid">
-      <!-- Media Items populated via JS -->
-    </div>
-  </div>
 
     <!-- RATES SECTION -->
     <section id="rates" class="content-section">
@@ -203,54 +203,4 @@
           <h3>Video Projects</h3>
           <div class="price-amount">$150/hr</div>
           <p>Cinematic shooting, setup, and execution for larger-scale timeline productions.</p>
-          <div class="fee-subtext">+ $150 EDITING FEE</div>
-          <div class="price-tag inquire-btn">INQUIRE &rarr;</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT SECTION -->
-    <section id="contact" class="content-section">
-      <h2 class="section-title contact-title">Get In Touch</h2>
-      <form id="contact-form" class="contact-form">
-        <input type="text" name="from_name" placeholder="YOUR NAME" required>
-        <input type="email" name="from_email" placeholder="YOUR EMAIL" required>
-        <textarea name="message" rows="5" placeholder="TELL ME ABOUT YOUR PROJECT" required></textarea>
-        <button type="submit" id="submit-btn">SEND MESSAGE</button>
-        <p id="form-status" style="margin-top: 1rem; font-size: 0.85rem; font-family: monospace;"></p>
-      </form>
-    </section>
-  </main>
-
-  <!-- SITE FOOTER -->
-  <footer class="site-footer">
-    <div class="footer-container">
-      <div class="footer-brand">
-        <img src="CROSSED PNG WHITE.png" alt="Crossed Studios Logo" class="footer-logo" onerror="this.style.display='none'">
-        <p class="footer-tagline">AUCKLAND &bull; NEW ZEALAND</p>
-      </div>
-
-      <div class="footer-nav">
-        <a href="#about">ABOUT</a>
-        <a href="#work">WORK</a>
-        <a href="#rates">RATES</a>
-        <a href="#contact">CONTACT</a>
-      </div>
-
-      <div class="footer-socials">
-        <a href="https://www.instagram.com/crossed.studios/" target="_blank" rel="noopener noreferrer" aria-label="Crossed Studios Instagram"><i class="fa-brands fa-instagram"></i></a>
-        <a href="https://www.instagram.com/tamchunyuen/" target="_blank" rel="noopener noreferrer" aria-label="Personal Instagram"><i class="fa-solid fa-user"></i></a>
-        <a href="https://www.tiktok.com/@tamchunyuennn" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
-        <a href="https://www.linkedin.com/in/chun-yuen-tam-a960b2266/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <p>&copy; CROSSED STUDIOS. ALL RIGHTS RESERVED.</p>
-      <a href="#hero" class="back-to-top">BACK TO TOP &uarr;</a>
-    </div>
-  </footer>
-
-  <script src="js/scripts.js"></script>
-</body>
-</html>
+          <div
