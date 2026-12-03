@@ -50,6 +50,15 @@ document.addEventListener("DOMContentLoaded", () => {
     if (loadCounter) loadCounter.textContent = `${progress}%`;
   }, 80);
 
+  // Fallback so the preloader never stays stuck on slow loads
+  setTimeout(() => {
+    progress = 100;
+    clearInterval(loadingInterval);
+    if (progressBar) progressBar.style.width = "100%";
+    if (loadCounter) loadCounter.textContent = "100%";
+    if (enterBtn) enterBtn.classList.add("show");
+  }, 4000);
+
   let dotCount = 0;
   const dotsInterval = setInterval(() => {
     dotCount = (dotCount + 1) % 4;
@@ -60,6 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
     enterBtn.addEventListener("click", () => {
       clearInterval(fontInterval);
       clearInterval(dotsInterval);
+      clearInterval(loadingInterval);
       if (preloader) preloader.classList.add("hide");
       document.body.classList.remove("no-scroll");
 
@@ -570,3 +580,5 @@ document.addEventListener("DOMContentLoaded", () => {
       duration: 0.8,
       ease: "power2.out"
     });
+  }
+});
